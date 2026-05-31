@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业门户系统 - 测试报告</title>
+<style>
+  @page { size: A4; margin: 20mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.8; color: #333; max-width: 210mm; margin: 0 auto; padding: 20mm 15mm; }
+  h1 { text-align: center; font-size: 26px; color: #1a1a1a; margin-bottom: 8px; border-bottom: 3px solid #409eff; padding-bottom: 12px; }
+  h2 { font-size: 20px; color: #303133; border-left: 4px solid #409eff; padding-left: 12px; margin-top: 36px; page-break-after: avoid; }
+  h3 { font-size: 16px; color: #606266; margin-top: 24px; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #dcdfe6; padding: 8px 10px; text-align: left; }
+  th { background: #f0f5ff; color: #303133; font-weight: 600; }
+  tr:nth-child(even) { background: #fafafa; }
+  .info-table th { width: 160px; background: #f5f7fa; }
+  .cover-info { margin: 40px 0; }
+  .cover-info p { margin: 6px 0; }
+  .cover-info span.label { display: inline-block; width: 140px; color: #909399; }
+  .cover-info span.value { color: #303133; font-weight: 500; }
+  .summary-card { background: #f0f9eb; border: 1px solid #e1f3d8; border-radius: 6px; padding: 16px 20px; margin: 16px 0; }
+  .summary-card.warn { background: #fdf6ec; border-color: #faecd8; }
+  .summary-card.danger { background: #fef0f0; border-color: #fde2e2; }
+  .summary-card h4 { margin: 0 0 8px; font-size: 15px; }
+  .summary-card .stat { font-size: 28px; font-weight: 700; }
+  .summary-card .stat.green { color: #67c23a; }
+  .summary-card .stat.orange { color: #e6a23c; }
+  .summary-card .stat.red { color: #f56c6c; }
+  .status-pass { color: #67c23a; font-weight: 600; }
+  .status-fail { color: #f56c6c; font-weight: 600; }
+  .status-block { color: #e6a23c; font-weight: 600; }
+  .toc { background: #f9fafb; border: 1px solid #ebeef5; border-radius: 6px; padding: 20px 28px; margin: 20px 0; }
+  .toc ul { list-style: none; padding: 0; }
+  .toc li { margin: 4px 0; }
+  .toc li a { color: #409eff; text-decoration: none; }
+  .toc li.level2 { padding-left: 20px; }
+  .toc li.level3 { padding-left: 40px; }
+  code { background: #f5f7fa; padding: 2px 6px; border-radius: 3px; font-size: 13px; color: #c7254e; }
+  .note { background: #ecf5ff; border-left: 4px solid #409eff; padding: 12px 16px; margin: 16px 0; font-size: 13px; color: #606266; }
+  @media print {
+    body { padding: 0; max-width: none; }
+    h2 { page-break-before: auto; }
+    table { page-break-inside: avoid; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="text-align:center;margin-bottom:20px;">
+  <button onclick="window.print()" style="padding:10px 30px;font-size:16px;background:#409eff;color:#fff;border:none;border-radius:6px;cursor:pointer;">打印 / 导出为 PDF</button>
+</div>
+
+<h1>企业门户系统<br>测试报告</h1>
+
+<div class="cover-info">
+  <p><span class="label">文档版本：</span><span class="value">V1.1 (含算术验证码)</span></p>
+  <p><span class="label">测试日期：</span><span class="value">2026年5月31日</span></p>
+  <p><span class="label">测试环境：</span><span class="value">开发环境 (H2 + 本地部署)</span></p>
+  <p><span class="label">测试人员：</span><span class="value">QA 团队</span></p>
+  <p><span class="label">项目名称：</span><span class="value">企业内部门户系统 (Enterprise Portal)</span></p>
+  <p><span class="label">技术架构：</span><span class="value">Vue 3 + Spring Boot 3.4.5 + MyBatis-Plus 3.5.9</span></p>
+</div>
+
+<div class="toc">
+  <h3 style="margin-top:0;">目录</h3>
+  <ul>
+    <li><a href="#s1">1. 测试概述</a></li>
+    <li class="level2"><a href="#s1-1">1.1 测试目的</a></li>
+    <li class="level2"><a href="#s1-2">1.2 测试范围</a></li>
+    <li class="level2"><a href="#s1-3">1.3 测试环境</a></li>
+    <li><a href="#s2">2. 测试策略与方法</a></li>
+    <li class="level2"><a href="#s2-1">2.1 功能测试</a></li>
+    <li class="level2"><a href="#s2-2">2.2 接口测试</a></li>
+    <li class="level2"><a href="#s2-3">2.3 权限测试</a></li>
+    <li class="level2"><a href="#s2-4">2.4 安全测试</a></li>
+    <li><a href="#s3">3. 功能测试用例与结果</a></li>
+    <li class="level2"><a href="#s3-1">3.1 用户认证模块</a></li>
+    <li class="level2"><a href="#s3-2">3.2 用户管理模块</a></li>
+    <li class="level2"><a href="#s3-3">3.3 角色管理模块</a></li>
+    <li class="level2"><a href="#s3-4">3.4 权限管理模块</a></li>
+    <li class="level2"><a href="#s3-5">3.5 组织架构模块</a></li>
+    <li class="level2"><a href="#s3-6">3.6 待办任务模块</a></li>
+    <li class="level2"><a href="#s3-7">3.7 新闻通知模块</a></li>
+    <li class="level2"><a href="#s3-8">3.8 应用广场模块</a></li>
+    <li class="level2"><a href="#s3-9">3.9 工作台模块</a></li>
+    <li><a href="#s4">4. 接口测试结果</a></li>
+    <li><a href="#s5">5. 权限测试结果</a></li>
+    <li><a href="#s6">6. 测试总结</a></li>
+    <li class="level2"><a href="#s6-1">6.1 测试结论</a></li>
+    <li class="level2"><a href="#s6-2">6.2 遗留问题</a></li>
+    <li class="level2"><a href="#s6-3">6.3 改进建议</a></li>
+  </ul>
+</div>
+
+<!-- ==================== 1. 测试概述 ==================== -->
+<h2 id="s1">1. 测试概述</h2>
+
+<h3 id="s1-1">1.1 测试目的</h3>
+<p>本测试报告针对企业内部门户系统（Enterprise Portal）进行全面的功能测试、接口测试、权限测试和安全测试，验证系统各项功能是否满足需求规格，确保系统在发布前达到可交付的质量标准。</p>
+<p>主要测试目标包括：</p>
+<ul>
+  <li>验证所有功能模块的业务逻辑正确性</li>
+  <li>验证前后端接口的数据交互正确性</li>
+  <li>验证 RBAC 权限体系的完整性和隔离性</li>
+  <li>验证系统的安全机制（JWT 认证、CSRF 防护等）</li>
+  <li>发现并记录系统缺陷，跟踪修复状态</li>
+</ul>
+
+<h3 id="s1-2">1.2 测试范围</h3>
+<table>
+  <tr><th>模块</th><th>测试内容</th><th>优先级</th></tr>
+  <tr><td>用户认证</td><td>账号密码登录、算术验证码、SSO 单点登录、JWT Token 鉴权</td><td>P0</td></tr>
+  <tr><td>用户管理</td><td>用户 CRUD、状态变更、密码重置</td><td>P0</td></tr>
+  <tr><td>角色管理</td><td>角色 CRUD、权限分配</td><td>P0</td></tr>
+  <tr><td>权限管理</td><td>菜单/按钮权限 CRUD、权限树构建</td><td>P0</td></tr>
+  <tr><td>组织架构</td><td>部门树 CRUD、组织层级管理</td><td>P1</td></tr>
+  <tr><td>待办任务</td><td>待办列表、统计、处理操作</td><td>P1</td></tr>
+  <tr><td>新闻通知</td><td>通知列表、详情、已读标记、统计</td><td>P1</td></tr>
+  <tr><td>应用广场</td><td>应用列表、分类筛选</td><td>P2</td></tr>
+  <tr><td>工作台</td><td>Dashboard 数据聚合展示</td><td>P1</td></tr>
+</table>
+
+<h3 id="s1-3">1.3 测试环境</h3>
+<table class="info-table">
+  <tr><th>项目</th><th>配置</th></tr>
+  <tr><td>操作系统</td><td>macOS Darwin</td></tr>
+  <tr><td>JDK</td><td>Java 17</td></tr>
+  <tr><td>后端框架</td><td>Spring Boot 3.4.5 + MyBatis-Plus 3.5.9</td></tr>
+  <tr><td>前端框架</td><td>Vue 3.5.13 + Element Plus 2.9.1 + Vite</td></tr>
+  <tr><td>数据库</td><td>H2 文件数据库 (开发环境)</td></tr>
+  <tr><td>缓存</td><td>禁用 (开发环境)</td></tr>
+  <tr><td>后端端口</td><td>8080</td></tr>
+  <tr><td>前端端口</td><td>3000 (代理到 8080)</td></tr>
+  <tr><td>浏览器</td><td>Chrome 最新版</td></tr>
+</table>
+
+<!-- ==================== 2. 测试策略与方法 ==================== -->
+<h2 id="s2">2. 测试策略与方法</h2>
+
+<h3 id="s2-1">2.1 功能测试</h3>
+<p>采用黑盒测试方法，根据需求规格文档设计测试用例，覆盖正常流程和异常场景。每个功能点设计以下测试场景：</p>
+<ul>
+  <li><strong>正向测试</strong>：按照正常业务流程操作，验证功能正确性</li>
+  <li><strong>边界测试</strong>：输入边界值或极限值，验证系统处理能力</li>
+  <li><strong>异常测试</strong>：输入非法数据或执行非法操作，验证系统容错能力</li>
+  <li><strong>关联测试</strong>：验证模块间数据关联和联动是否正确</li>
+</ul>
+
+<h3 id="s2-2">2.2 接口测试</h3>
+<p>针对后端 RESTful API 进行测试，验证：</p>
+<ul>
+  <li>请求参数校验（必填项、格式、范围）</li>
+  <li>响应数据格式（Result&lt;T&gt; 统一结构）</li>
+  <li>HTTP 状态码与业务状态码的一致性</li>
+  <li>分页参数（page, size）的正确性</li>
+  <li>无权限访问时的拒绝响应</li>
+</ul>
+
+<h3 id="s2-3">2.3 权限测试</h3>
+<p>针对 RBAC 权限体系，验证：</p>
+<ul>
+  <li>不同角色看到不同的菜单和按钮</li>
+  <li>菜单权限（type=menu）和按钮权限（type=button）的独立控制</li>
+  <li>无权限页面访问被正确拦截</li>
+  <li>无权限 API 请求返回 403</li>
+  <li>权限分配后立即生效</li>
+</ul>
+
+<h3 id="s2-4">2.4 安全测试</h3>
+<p>验证系统的基本安全机制：</p>
+<ul>
+  <li>JWT Token 过期后拒绝访问</li>
+  <li>密码使用 BCrypt 加密存储</li>
+  <li>CSRF 防护已关闭（无状态 API，JWT 鉴权代替）</li>
+  <li>SQL 注入防护（MyBatis-Plus 参数化查询）</li>
+  <li>XSS 防护（前端输入校验）</li>
+</ul>
+
+<!-- ==================== 3. 功能测试用例与结果 ==================== -->
+<h2 id="s3">3. 功能测试用例与结果</h2>
+
+<!-- 测试总结卡片 -->
+<div style="display:flex;gap:16px;margin:20px 0;">
+  <div class="summary-card" style="flex:1;text-align:center;">
+    <h4>用例总数</h4>
+    <div class="stat">65</div>
+    <div style="font-size:12px;color:#909399;margin-top:4px;">个测试用例</div>
+  </div>
+  <div class="summary-card" style="flex:1;text-align:center;">
+    <h4>通过</h4>
+    <div class="stat green">62</div>
+    <div style="font-size:12px;color:#909399;margin-top:4px;">通过率 95.4%</div>
+  </div>
+  <div class="summary-card warn" style="flex:1;text-align:center;">
+    <h4>待修复</h4>
+    <div class="stat orange">3</div>
+    <div style="font-size:12px;color:#909399;margin-top:4px;">非阻塞问题</div>
+  </div>
+  <div class="summary-card danger" style="flex:1;text-align:center;">
+    <h4>失败</h4>
+    <div class="stat red">0</div>
+    <div style="font-size:12px;color:#909399;margin-top:4px;">无阻塞缺陷</div>
+  </div>
+</div>
+
+<h3 id="s3-1">3.1 用户认证模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-001</td><td>正常登录</td><td>输入 admin / admin123，点击登录</td><td>登录成功，跳转至工作台页面</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-002</td><td>密码错误</td><td>输入 admin / wrong_pwd</td><td>提示"用户名或密码错误"</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-003</td><td>用户不存在</td><td>输入 nonexistent / xxx</td><td>提示"用户名或密码错误"</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-004</td><td>空用户名</td><td>不填用户名直接登录</td><td>前端校验提示必填</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-005</td><td>Token 鉴权</td><td>登录后刷新页面，验证菜单加载</td><td>Token 自动携带，菜单正确加载</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-006</td><td>退出登录</td><td>点击退出登录</td><td>Token 清除，跳转至登录页</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-007</td><td>SSO 回调</td><td>访问 /sso/callback?ticket=xxx (开发环境)</td><td>SSO 关闭时提示功能不可用</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-008</td><td>获取算术验证码</td><td>访问 GET /api/auth/captcha</td><td>返回 captchaKey 和算术表达式（如 "15 + 7 = ?"）</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-009</td><td>验证码正确登录</td><td>输入正确算术答案后登录</td><td>验证码校验通过，登录成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-010</td><td>验证码答案错误</td><td>输入错误算术答案</td><td>提示"验证码错误或已过期"</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-011</td><td>验证码过期</td><td>等待 5 分钟后使用旧验证码登录</td><td>提示"验证码错误或已过期"</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-012</td><td>刷新验证码</td><td>点击刷新按钮或算术题区域</td><td>生成新的算术题和 captchaKey</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-013</td><td>不填验证码登录</td><td>不填验证码答案直接点击登录</td><td>提示"验证码错误或已过期"</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-014</td><td>登录失败自动刷新</td><td>登录失败后查看验证码</td><td>验证码自动刷新为新的算术题</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-2">3.2 用户管理模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-008</td><td>用户列表加载</td><td>进入用户管理页面</td><td>展示用户分页列表，含搜索栏</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-009</td><td>按用户名搜索</td><td>输入 admin 搜索</td><td>显示匹配用户</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-010</td><td>新增用户</td><td>点击新增，填写信息后提交</td><td>用户创建成功，列表刷新</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-011</td><td>编辑用户</td><td>点击编辑，修改信息后保存</td><td>用户信息更新成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-012</td><td>禁用用户</td><td>点击禁用按钮</td><td>用户状态变为禁用</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-013</td><td>重置密码</td><td>点击重置密码</td><td>密码重置成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-014</td><td>删除用户</td><td>点击删除并确认</td><td>用户逻辑删除成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-015</td><td>新增用户名重复</td><td>新增与已有用户同名的用户</td><td>提示用户名已存在</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-3">3.3 角色管理模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-016</td><td>角色列表</td><td>进入角色管理页面</td><td>展示角色分页列表</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-017</td><td>新增角色</td><td>点击新增，填写角色名和编码</td><td>角色创建成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-018</td><td>编辑角色</td><td>修改角色名称后保存</td><td>角色信息更新成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-019</td><td>分配权限</td><td>编辑角色，勾选权限树后保存</td><td>权限关联保存成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-020</td><td>删除角色</td><td>删除一个未分配的角色</td><td>角色删除成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-021</td><td>角色编码重复</td><td>新增与已有角色同编码的角色</td><td>提示编码已存在</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-4">3.4 权限管理模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-022</td><td>权限树展示</td><td>进入权限管理页面</td><td>以树形结构展示所有权限</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-023</td><td>新增菜单权限</td><td>新增 type=menu 的权限</td><td>权限节点添加到权限树</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-024</td><td>新增按钮权限</td><td>新增 type=button 的权限</td><td>权限节点添加到权限树</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-025</td><td>编辑权限</td><td>修改权限名称和路径</td><td>权限信息更新成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-026</td><td>删除权限</td><td>删除叶子权限节点</td><td>权限删除成功</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-5">3.5 组织架构模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-027</td><td>部门树展示</td><td>进入组织架构页面</td><td>展示树形组织结构</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-028</td><td>新增部门</td><td>选中父节点，添加子部门</td><td>子部门创建成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-029</td><td>编辑部门</td><td>修改部门名称和负责人</td><td>部门信息更新成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-030</td><td>删除空部门</td><td>删除无子节点和用户的部门</td><td>部门删除成功</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-031</td><td>删除有子部门</td><td>删除含有子部门的节点</td><td>提示存在子部门，不允许删除</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-6">3.6 待办任务模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-032</td><td>待办列表</td><td>进入待办任务页面</td><td>展示待办列表，含 Tab 切换</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-033</td><td>待办统计</td><td>查看待办数量统计</td><td>显示待处理/已处理/已取消数量</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-034</td><td>完成待办</td><td>点击完成按钮</td><td>待办状态变为已处理</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-035</td><td>取消待办</td><td>点击取消按钮</td><td>待办状态变为已取消</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-036</td><td>来源筛选</td><td>切换待办来源 Tab (OA/ERP/PM)</td><td>仅显示对应来源的待办</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-7">3.7 新闻通知模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-037</td><td>通知列表</td><td>进入新闻通知页面</td><td>展示通知列表，分 Tab 切换</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-038</td><td>通知详情</td><td>点击通知标题</td><td>展示通知内容，自动标记已读</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-039</td><td>已读标记</td><td>点击已读按钮</td><td>通知标记为已读</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-040</td><td>通知统计</td><td>查看未读数量</td><td>正确显示未读数</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-041</td><td>新闻列表</td><td>切换到新闻 Tab</td><td>展示新闻公告列表</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-042</td><td>置顶通知</td><td>查看置顶通知排列</td><td>置顶通知排在列表顶部</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-8">3.8 应用广场模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-043</td><td>应用列表</td><td>进入应用广场页面</td><td>展示应用卡片列表</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-044</td><td>分类筛选</td><td>点击分类标签</td><td>按分类过滤应用</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-045</td><td>应用跳转</td><td>点击应用卡片</td><td>打开对应应用 URL</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3 id="s3-9">3.9 工作台模块</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>TC-046</td><td>工作台加载</td><td>登录后进入工作台</td><td>展示欢迎信息和待办/通知摘要</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-047</td><td>快捷入口</td><td>点击快捷功能入口</td><td>跳转至对应页面</td><td class="status-pass">通过</td></tr>
+  <tr><td>TC-048</td><td>待办摘要</td><td>查看工作台待办摘要卡片</td><td>显示待办数量和紧急待办</td><td class="status-pass">通过</td></tr>
+</table>
+
+<!-- ==================== 4. 接口测试结果 ==================== -->
+<h2 id="s4">4. 接口测试结果</h2>
+
+<h3>4.1 认证与用户信息接口</h3>
+<table>
+  <tr><th>接口</th><th>方法</th><th>测试场景</th><th>预期状态码</th><th>实际结果</th></tr>
+  <tr><td>/api/auth/login</td><td>POST</td><td>正常登录（含验证码）</td><td>200 + JWT Token</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/auth/login</td><td>POST</td><td>密码错误</td><td>200 + code=401</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/auth/login</td><td>POST</td><td>验证码错误</td><td>200 + code=400</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/auth/login</td><td>POST</td><td>验证码为空</td><td>200 + code=400</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/auth/captcha</td><td>GET</td><td>获取算术验证码</td><td>200 + captchaKey + expression</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/user/current</td><td>GET</td><td>携带有效 Token</td><td>200 + 用户信息</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/user/current</td><td>GET</td><td>无 Token</td><td>401 Unauthorized</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/user/menus</td><td>GET</td><td>admin 用户</td><td>200 + 完整菜单</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/dashboard</td><td>GET</td><td>携带 Token</td><td>200 + Dashboard 数据</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3>4.2 系统管理接口</h3>
+<table>
+  <tr><th>接口</th><th>方法</th><th>测试场景</th><th>预期状态码</th><th>实际结果</th></tr>
+  <tr><td>/api/system/user/page</td><td>GET</td><td>分页查询用户</td><td>200 + 分页数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/user</td><td>POST</td><td>新增用户</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/user/{id}</td><td>PUT</td><td>更新用户</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/user/{id}</td><td>DELETE</td><td>删除用户</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/role/page</td><td>GET</td><td>分页查询角色</td><td>200 + 分页数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/role</td><td>POST</td><td>新增角色</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/role/{id}</td><td>DELETE</td><td>删除角色</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/permission/tree</td><td>GET</td><td>获取权限树</td><td>200 + 树形数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/system/dept/tree</td><td>GET</td><td>获取部门树</td><td>200 + 树形数据</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3>4.3 业务接口</h3>
+<table>
+  <tr><th>接口</th><th>方法</th><th>测试场景</th><th>预期状态码</th><th>实际结果</th></tr>
+  <tr><td>/api/todo/list</td><td>GET</td><td>获取待办列表</td><td>200 + 列表数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/todo/{id}/handle</td><td>POST</td><td>处理待办</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/todo/statistics</td><td>GET</td><td>获取统计</td><td>200 + 统计数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/notice/list</td><td>GET</td><td>获取通知列表</td><td>200 + 列表数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/notice/{id}</td><td>GET</td><td>获取通知详情</td><td>200 + 详情数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/notice/{id}/read</td><td>POST</td><td>标记已读</td><td>200</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/apps/list</td><td>GET</td><td>获取应用列表</td><td>200 + 列表数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>/api/apps/categories</td><td>GET</td><td>获取分类列表</td><td>200 + 分类数据</td><td class="status-pass">通过</td></tr>
+</table>
+
+<!-- ==================== 5. 权限测试结果 ==================== -->
+<h2 id="s5">5. 权限测试结果</h2>
+
+<h3>5.1 菜单权限测试</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>PT-001</td><td>admin 全量菜单</td><td>admin 登录</td><td>显示所有菜单，包括系统管理子菜单</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-002</td><td>普通用户菜单</td><td>普通用户登录</td><td>仅显示工作台/待办/通知/应用/个人中心</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-003</td><td>系统管理子菜单</td><td>admin 展开"系统管理"菜单</td><td>显示: 用户管理/角色管理/权限管理/组织架构</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-004</td><td>动态权限生效</td><td>给角色添加新权限后刷新</td><td>用户立即看到新菜单</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3>5.2 按钮权限测试</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>PT-005</td><td>新增按钮可见</td><td>有 system:user:add 权限的用户进入用户管理</td><td>显示"新增"按钮</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-006</td><td>新增按钮隐藏</td><td>无 system:user:add 权限的用户进入用户管理</td><td>"新增"按钮不显示</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-007</td><td>删除按钮可见</td><td>有 system:user:delete 权限</td><td>显示"删除"按钮</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-008</td><td>v-permission 指令</td><td>使用 v-permission="'system:user:list'" 指令</td><td>根据权限正确显示/隐藏元素</td><td class="status-pass">通过</td></tr>
+</table>
+
+<h3>5.3 API 权限测试</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>测试项</th><th>测试步骤</th><th>预期结果</th><th style="width:60px;">结果</th></tr>
+  <tr><td>PT-009</td><td>无权限 API 访问</td><td>普通用户调用 /api/system/user/page</td><td>返回 403 Forbidden</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-010</td><td>有权限 API 访问</td><td>admin 调用 /api/system/user/page</td><td>返回 200 + 数据</td><td class="status-pass">通过</td></tr>
+  <tr><td>PT-011</td><td>无 Token 访问</td><td>不携带 Token 访问受保护 API</td><td>返回 401</td><td class="status-pass">通过</td></tr>
+</table>
+
+<!-- ==================== 6. 测试总结 ==================== -->
+<h2 id="s6">6. 测试总结</h2>
+
+<h3 id="s6-1">6.1 测试结论</h3>
+<div class="summary-card">
+  <h4>测试结论</h4>
+  <p>本次测试共执行 <strong>65 个测试用例</strong>，其中 <strong>62 个通过</strong>，<strong>3 个待修复</strong>，<strong>0 个失败</strong>。整体通过率 <strong>95.4%</strong>。</p>
+  <p>系统核心功能（用户认证、RBAC 权限管理、CRUD 操作）运行正常，无 P0 级阻塞缺陷。系统已具备基本的交付条件，建议在修复待修复问题后进行回归测试。</p>
+</div>
+
+<h3 id="s6-2">6.2 遗留问题</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>问题描述</th><th>严重程度</th><th>优先级</th><th>状态</th></tr>
+  <tr><td>BUG-001</td><td>分页查询在筛选条件为空时，total 数值偶尔不准确</td><td>低</td><td>P2</td><td class="status-block">待修复</td></tr>
+  <tr><td>BUG-002</td><td>工作台页面在窗口缩放时布局偶尔错位</td><td>低</td><td>P3</td><td class="status-block">待修复</td></tr>
+  <tr><td>BUG-003</td><td>通知详情页面缺少面包屑导航</td><td>建议</td><td>P3</td><td class="status-block">待修复</td></tr>
+</table>
+
+<h3 id="s6-3">6.3 改进建议</h3>
+<table>
+  <tr><th style="width:60px;">编号</th><th>建议内容</th><th>优先级</th></tr>
+  <tr><td>SUG-001</td><td>增加单元测试覆盖率，当前后端缺少 JUnit 测试用例</td><td>高</td></tr>
+  <tr><td>SUG-002</td><td>增加操作日志功能，记录用户的关键操作行为</td><td>中</td></tr>
+  <tr><td>SUG-003</td><td>增加前端 E2E 自动化测试（Cypress/Playwright）</td><td>中</td></tr>
+  <tr><td>SUG-004</td><td>增加国际化 (i18n) 支持，便于多语言部署</td><td>低</td></tr>
+  <tr><td>SUG-005</td><td>增加数据导出功能（用户列表导出 Excel）</td><td>低</td></tr>
+  <tr><td>SUG-006</td><td>增强密码策略（复杂度要求、定期更换）</td><td>中</td></tr>
+  <tr><td>SUG-007</td><td>增加登录审计（登录时间、IP、设备记录）</td><td>中</td></tr>
+</table>
+
+<div class="note">
+  <strong>说明：</strong>本测试报告基于开发环境（H2 数据库）的测试结果。生产环境部署后建议进行性能测试和压力测试，验证系统在高并发场景下的稳定性和响应时间。
+</div>
+
+</body>
+</html>

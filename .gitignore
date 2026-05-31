@@ -1,0 +1,51 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+*.log
+
+# Maven
+.portal-backend/target/
+.portal-backend/.mvn/wrapper/maven-wrapper.jar
+
+# H2 Database files
+*.mv.db
+*.trace.db
+portal-backend/data/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# WorkBuddy
+.workbuddy/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+venv/
+env/
+
+# Logs
+logs/
+*.log

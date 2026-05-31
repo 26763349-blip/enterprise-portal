@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业门户系统 - 详细设计文档</title>
+<style>
+  @page { size: A4; margin: 20mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.8; color: #333; max-width: 210mm; margin: 0 auto; padding: 20mm 15mm; }
+  h1 { text-align: center; font-size: 26px; color: #1a1a1a; margin-bottom: 8px; border-bottom: 3px solid #409eff; padding-bottom: 12px; }
+  h2 { font-size: 20px; color: #303133; border-left: 4px solid #409eff; padding-left: 12px; margin-top: 36px; page-break-after: avoid; }
+  h3 { font-size: 16px; color: #606266; margin-top: 24px; page-break-after: avoid; }
+  h4 { font-size: 14px; color: #909399; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #dcdfe6; padding: 8px 10px; text-align: left; }
+  th { background: #f0f5ff; color: #303133; font-weight: 600; }
+  tr:nth-child(even) { background: #fafafa; }
+  .info-table th { width: 160px; background: #f5f7fa; }
+  .cover-info { margin: 40px 0; }
+  .cover-info p { margin: 6px 0; }
+  .cover-info span.label { display: inline-block; width: 140px; color: #909399; }
+  .cover-info span.value { color: #303133; font-weight: 500; }
+  .toc { background: #f9fafb; border: 1px solid #ebeef5; border-radius: 6px; padding: 20px 28px; margin: 20px 0; }
+  .toc ul { list-style: none; padding: 0; }
+  .toc li { margin: 4px 0; }
+  .toc li a { color: #409eff; text-decoration: none; }
+  .toc li.level2 { padding-left: 20px; }
+  .toc li.level3 { padding-left: 40px; }
+  code { background: #f5f7fa; padding: 2px 6px; border-radius: 3px; font-size: 13px; color: #c7254e; }
+  pre { background: #282c34; color: #abb2bf; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 12px 0; }
+  pre code { background: none; color: inherit; padding: 0; }
+  .note { background: #ecf5ff; border-left: 4px solid #409eff; padding: 12px 16px; margin: 16px 0; font-size: 13px; color: #606266; }
+  .note.warn { background: #fdf6ec; border-color: #e6a23c; }
+  .note.danger { background: #fef0f0; border-color: #f56c6c; }
+  .flow-box { background: #f9fafb; border: 1px solid #ebeef5; border-radius: 6px; padding: 12px 16px; margin: 8px 0; }
+  .config-block { background: #f0f5ff; border: 1px solid #d4e4ff; border-radius: 6px; padding: 16px; margin: 12px 0; font-size: 13px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  @media print {
+    body { padding: 0; max-width: none; }
+    h2 { page-break-before: auto; }
+    table { page-break-inside: avoid; }
+    .no-print { display: none; }
+    pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="text-align:center;margin-bottom:20px;">
+  <button onclick="window.print()" style="padding:10px 30px;font-size:16px;background:#409eff;color:#fff;border:none;border-radius:6px;cursor:pointer;">打印 / 导出为 PDF</button>
+</div>
+
+<h1>企业门户系统<br>详细设计文档</h1>
+
+<div class="cover-info">
+  <p><span class="label">文档版本：</span><span class="value">V1.1 (含算术验证码)</span></p>
+  <p><span class="label">编制日期：</span><span class="value">2026年5月31日</span></p>
+  <p><span class="label">项目名称：</span><span class="value">企业内部门户系统 (Enterprise Portal)</span></p>
+  <p><span class="label">技术架构：</span><span class="value">Vue 3 + Spring Boot 3.4.5 + MyBatis-Plus 3.5.9</span></p>
+</div>
+
+<div class="toc">
+  <h3 style="margin-top:0;">目录</h3>
+  <ul>
+    <li><a href="#s1">1. 系统概述</a></li>
+    <li class="level2"><a href="#s1-1">1.1 项目背景</a></li>
+    <li class="level2"><a href="#s1-2">1.2 技术选型</a></li>
+    <li class="level2"><a href="#s1-3">1.3 系统架构</a></li>
+    <li><a href="#s2">2. 认证与安全设计</a></li>
+    <li class="level2"><a href="#s2-1">2.1 JWT 认证机制</a></li>
+    <li class="level2"><a href="#s2-2">2.2 算术验证码设计</a></li>
+    <li class="level2"><a href="#s2-3">2.3 Spring Security 配置</a></li>
+    <li class="level2"><a href="#s2-4">2.4 SSO 单点登录</a></li>
+    <li><a href="#s3">3. 权限模型设计</a></li>
+    <li class="level2"><a href="#s3-1">3.1 RBAC 三级模型</a></li>
+    <li class="level2"><a href="#s3-2">3.2 权限类型</a></li>
+    <li class="level2"><a href="#s3-3">3.3 前端动态菜单</a></li>
+    <li><a href="#s4">4. 数据库设计</a></li>
+    <li class="level2"><a href="#s4-1">4.1 ER 关系图</a></li>
+    <li class="level2"><a href="#s4-2">4.2 系统管理表</a></li>
+    <li class="level2"><a href="#s4-3">4.3 业务模块表</a></li>
+    <li><a href="#s5">5. 后端接口设计</a></li>
+    <li class="level2"><a href="#s5-1">5.1 统一响应格式</a></li>
+    <li class="level2"><a href="#s5-2">5.2 认证接口</a></li>
+    <li class="level2"><a href="#s5-3">5.3 系统管理接口</a></li>
+    <li class="level2"><a href="#s5-4">5.4 业务接口</a></li>
+    <li><a href="#s6">6. 前端架构设计</a></li>
+    <li class="level2"><a href="#s6-1">6.1 项目结构</a></li>
+    <li class="level2"><a href="#s6-2">6.2 路由与菜单</a></li>
+    <li class="level2"><a href="#s6-3">6.3 状态管理</a></li>
+    <li class="level2"><a href="#s6-4">6.4 请求拦截器</a></li>
+    <li><a href="#s7">7. 数据初始化设计</a></li>
+    <li class="level2"><a href="#s7-1">7.1 DataInitializer 机制</a></li>
+    <li class="level2"><a href="#s7-2">7.2 增量初始化</a></li>
+  </ul>
+</div>
+
+<!-- ==================== 1. 系统概述 ==================== -->
+<h2 id="s1">1. 系统概述</h2>
+
+<h3 id="s1-1">1.1 项目背景</h3>
+<p>企业内部门户系统旨在为公司员工提供统一的信息入口和办公平台。系统整合了待办任务、新闻通知、应用广场等功能，通过 SSO 单点登录实现一次登录、多系统通行。</p>
+
+<h3 id="s1-2">1.2 技术选型</h3>
+<table>
+  <tr><th>层</th><th>技术</th><th>版本</th><th>选型理由</th></tr>
+  <tr><td>前端框架</td><td>Vue 3 (Composition API)</td><td>3.5.13</td><td>渐进式框架，组件化开发，生态成熟</td></tr>
+  <tr><td>UI 组件库</td><td>Element Plus</td><td>2.9.1</td><td>企业级 UI 组件，中文文档完善</td></tr>
+  <tr><td>构建工具</td><td>Vite</td><td>6.x</td><td>开发快速，HMR 热更新高效</td></tr>
+  <tr><td>状态管理</td><td>Pinia</td><td>2.3.0</td><td>Vue 3 官方推荐，轻量高性能</td></tr>
+  <tr><td>HTTP 客户端</td><td>Axios</td><td>1.7.9</td><td>拦截器机制灵活，支持请求/响应转换</td></tr>
+  <tr><td>后端框架</td><td>Spring Boot</td><td>3.4.5</td><td>Java 生态主流，开箱即用</td></tr>
+  <tr><td>ORM</td><td>MyBatis-Plus</td><td>3.5.9</td><td>简化 CRUD，内置分页/代码生成</td></tr>
+  <tr><td>安全框架</td><td>Spring Security</td><td>6.x</td><td>成熟的安全框架，支持多种认证方式</td></tr>
+  <tr><td>JWT</td><td>JJWT</td><td>0.11.5</td><td>JWT 标准，支持 RS256/HS256</td></tr>
+  <tr><td>数据库</td><td>H2 / MySQL</td><td>8.x</td><td>H2 开发环境，MySQL 生产环境</td></tr>
+  <tr><td>API 文档</td><td>Knife4j</td><td>4.5.0</td><td>增强 Swagger UI，支持在线调试</td></tr>
+</table>
+
+<h3 id="s1-3">1.3 系统架构</h3>
+<p>系统采用前后端分离架构：</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│                  浏览器 (SPA)                    │
+│  ┌──────────┐ ┌──────────┐ ┌──────────────────┐ │
+│  │ Vue 3    │ │ Element  │ │ Pinia + Router   │ │
+│  │ App      │ │ Plus     │ │                  │ │
+│  └────┬─────┘ └──────────┘ └──────────────────┘ │
+│       │ Axios                                     │
+└───────┼──────────────────────────────────────────┘
+        │ HTTP (REST API + JWT)
+┌───────┼──────────────────────────────────────────┐
+│       ▼                                          │
+│  ┌──────────────────────────────────────────┐   │
+│  │         Spring Boot 3.4.5                  │   │
+│  │  ┌──────────┐ ┌───────────┐ ┌───────────┐ │   │
+│  │  │ Security │ │ JWT Filter│ │Controller │ │   │
+│  │  │ Filter   │ │           │ │           │ │   │
+│  │  └──────────┘ └───────────┘ └─────┬─────┘ │   │
+│  │                                     │       │   │
+│  │  ┌──────────┐ ┌───────────┐ ┌─────┴─────┐ │   │
+│  │  │ Service  │ │ Captcha   │ │  MyBatis  │ │   │
+│  │  │ Layer    │ │ Service   │ │  -Plus    │ │   │
+│  │  └──────────┘ └───────────┘ └─────┬─────┘ │   │
+│  └───────────────────────────────────┼───────┘   │
+└──────────────────────────────────────┼──────────┘
+                                       │
+                              ┌────────┴────────┐
+                              │   H2 / MySQL DB   │
+                              └─────────────────┘</code></pre>
+
+<!-- ==================== 2. 认证与安全设计 ==================== -->
+<h2 id="s2">2. 认证与安全设计</h2>
+
+<h3 id="s2-1">2.1 JWT 认证机制</h3>
+
+<h4>认证流程</h4>
+<ol>
+  <li>前端发送用户名 + 密码 + 验证码到 <code>POST /api/auth/login</code></li>
+  <li>后端校验验证码 → 校验账密 → 生成 JWT Token</li>
+  <li>前端将 Token 存入 localStorage，每次请求通过 Axios 拦截器自动附加 <code>Authorization: Bearer {token}</code></li>
+  <li>后端 JwtAuthenticationFilter 解析 Token，验证签名和有效期</li>
+  <li>Token 过期或无效时返回 401，前端跳转到登录页</li>
+</ol>
+
+<h4>JWT 配置</h4>
+<table>
+  <tr><th>参数</th><th>值</th><th>说明</th></tr>
+  <tr><td>签名算法</td><td>HS256</td><td>HMAC-SHA256</td></tr>
+  <tr><td>密钥</td><td>配置文件注入</td><td>生产环境使用环境变量</td></tr>
+  <tr><td>有效期</td><td>8 小时</td><td>Token 过期时间</td></tr>
+</table>
+
+<h3 id="s2-2">2.2 算术验证码设计</h3>
+
+<h4>设计目标</h4>
+<ul>
+  <li>防止暴力破解：每次登录需计算算术题，阻止自动化脚本</li>
+  <li>用户体验：算术题简单直观（1-20 的加减法），无需图形识别</li>
+  <li>无外部依赖：纯后端内存生成，不依赖图片生成库或第三方服务</li>
+</ul>
+
+<h4>核心组件</h4>
+<table>
+  <tr><th>组件</th><th>类名</th><th>职责</th></tr>
+  <tr><td>验证码服务</td><td><code>CaptchaService</code></td><td>生成算术题、存储答案、校验、定时清理过期记录</td></tr>
+  <tr><td>验证码控制器</td><td><code>CaptchaController</code></td><td>提供 GET /api/auth/captcha 公开接口</td></tr>
+</table>
+
+<h4>数据结构</h4>
+<pre><code>// 验证码存储结构
+ConcurrentHashMap&lt;String, CaptchaEntry&gt; captchaStore
+
+class CaptchaEntry {
+    String answer;      // 正确答案（如 "22"）
+    long createdAt;     // 创建时间戳（毫秒）
+}
+
+// 验证码有效期
+private static final long EXPIRE_MS = 5 * 60 * 1000; // 5分钟</code></pre>
+
+<h4>验证码生成算法</h4>
+<pre><code>1. 生成随机数 num1 = random.nextInt(20) + 1  // [1, 20]
+2. 生成随机数 num2 = random.nextInt(20) + 1  // [1, 20]
+3. 随机选择运算符 operator = random.nextBoolean() ? "+" : "-"
+4. 若为减法且 num1 &lt; num2，交换 num1 和 num2（保证非负结果）
+5. 计算 answer = num1 + num2 或 num1 - num2
+6. 生成唯一 captchaKey = UUID.randomUUID().toString()
+7. 存储到 ConcurrentHashMap&lt;captchaKey, {answer, createdAt}&gt;
+8. 返回 { captchaKey, expression: "15 + 7 = ?" }</code></pre>
+
+<h4>验证码校验流程</h4>
+<pre><code>validate(captchaKey, captchaAnswer):
+  1. 检查 captchaKey 是否为空 → 返回 false
+  2. 从 captchaStore 获取 entry
+  3. entry 不存在 → 返回 false（可能过期或不存在）
+  4. 检查是否过期 (now - entry.createdAt > 5min) → 删除记录，返回 false
+  5. 校验答案 entry.answer.equals(captchaAnswer.trim())
+  6. 校验通过后立即删除记录（一次性使用）→ 返回 true</code></pre>
+
+<h4>定时清理机制</h4>
+<pre><code>@Scheduled(fixedRate = 60000)  // 每分钟执行
+public void cleanExpired() {
+    long now = System.currentTimeMillis();
+    captchaStore.entrySet().removeIf(
+        e -> (now - e.getValue().createdAt) > EXPIRE_MS
+    );
+}</code></pre>
+
+<h3 id="s2-3">2.3 Spring Security 配置</h3>
+
+<h4>安全过滤器链</h4>
+<table>
+  <tr><th>过滤器</th><th>顺序</th><th>作用</th></tr>
+  <tr><td>CorsFilter</td><td>1</td><td>处理跨域请求</td></tr>
+  <tr><td>JwtAuthenticationFilter</td><td>2</td><td>解析和验证 JWT Token</td></tr>
+  <tr><td>SecurityContextPersistenceFilter</td><td>3</td><td>管理 SecurityContext</td></tr>
+</table>
+
+<h4>白名单接口（无需认证）</h4>
+<table>
+  <tr><th>路径</th><th>说明</th></tr>
+  <tr><td><code>/api/auth/login</code></td><td>登录接口</td></tr>
+  <tr><td><code>/api/auth/captcha</code></td><td>获取算术验证码</td></tr>
+  <tr><td><code>/api/auth/register</code></td><td>注册接口（预留）</td></tr>
+  <tr><td><code>/api/sso/**</code></td><td>SSO 回调</td></tr>
+  <tr><td><code>/api/debug/**</code></td><td>调试接口（仅开发环境）</td></tr>
+  <tr><td><code>/doc.html</code>, <code>/swagger-ui/**</code></td><td>API 文档</td></tr>
+</table>
+
+<h3 id="s2-4">2.4 SSO 单点登录</h3>
+<p>SSO 通过 OAuth2 / Keycloak 集成，开发环境可通过配置 <code>sso.enabled=false</code> 关闭，使用本地账号密码登录。</p>
+
+<!-- ==================== 3. 权限模型设计 ==================== -->
+<h2 id="s3">3. 权限模型设计</h2>
+
+<h3 id="s3-1">3.1 RBAC 三级模型</h3>
+<pre><code>用户 (sys_user)
+  │
+  ├── 多对多 ──→ 角色 (sys_role)        ──→ 通过 sys_user_role 关联
+  │                 │
+  │                 └── 多对多 ──→ 权限 (sys_permission)  ──→ 通过 sys_role_permission 关联
+  │
+  └── 多对一 ──→ 部门 (sys_dept)         ──→ 组织架构</code></pre>
+
+<h3 id="s3-2">3.2 权限类型</h3>
+<table>
+  <tr><th>类型 (type)</th><th>用途</th><th>前端体现</th><th>示例</th></tr>
+  <tr><td><code>menu</code></td><td>菜单权限</td><td>控制侧边栏菜单显示</td><td>系统管理、用户管理</td></tr>
+  <tr><td><code>button</code></td><td>按钮权限</td><td>控制页面内按钮显示</td><td>新增、编辑、删除</td></tr>
+  <tr><td><code>api</code></td><td>接口权限</td><td>控制后端 API 访问</td><td>system:user:list</td></tr>
+</table>
+
+<h3 id="s3-3">3.3 前端动态菜单</h3>
+<ol>
+  <li>登录成功后，前端调用 <code>GET /api/user/menus</code> 获取用户菜单权限</li>
+  <li>后端根据用户角色 → 权限关联 → 构建树形菜单结构</li>
+  <li>前端路由配置中标记每个菜单的权限 code，通过 <code>v-permission</code> 指令控制可见性</li>
+  <li>菜单权限的 code（如 <code>system:user:list</code>）同时返回给前端，用于 <code>hasPermission()</code> 判断</li>
+</ol>
+
+<div class="note">
+  <strong>关键设计：</strong>getUserMenus 返回的 permissions 列表包含<strong>所有</strong>有 code 的权限（含 menu 类型），前端据此判断菜单可见性。
+</div>
+
+<!-- ==================== 4. 数据库设计 ==================== -->
+<h2 id="s4">4. 数据库设计</h2>
+
+<h3 id="s4-1">4.1 ER 关系图</h3>
+<pre><code>┌──────────┐     ┌──────────────┐     ┌──────────────┐
+│ sys_user │────→│ sys_user_role│←────│   sys_role   │
+└──────────┘     └──────────────┘     └──────┬───────┘
+     │                                       │
+     │                                       │
+     ▼                                       ▼
+┌──────────┐     ┌───────────────────┐  ┌──────────────┐
+│ sys_dept │     │sys_role_permission│←─│sys_permission│
+└──────────┘     └───────────────────┘  └──────────────┘
+
+业务表：
+┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+│portal_todo   │  │portal_notice │  │portal_app    │
+└──────────────┘  └──────────────┘  └──────────────┘</code></pre>
+
+<h3 id="s4-2">4.2 系统管理表</h3>
+
+<h4>sys_user (用户表)</h4>
+<table>
+  <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+  <tr><td>id</td><td>BIGINT (PK)</td><td>主键，自增</td></tr>
+  <tr><td>username</td><td>VARCHAR(50)</td><td>用户名，唯一</td></tr>
+  <tr><td>password</td><td>VARCHAR(200)</td><td>BCrypt 密码哈希</td></tr>
+  <tr><td>name</td><td>VARCHAR(50)</td><td>真实姓名</td></tr>
+  <tr><td>email</td><td>VARCHAR(100)</td><td>邮箱</td></tr>
+  <tr><td>phone</td><td>VARCHAR(20)</td><td>手机号</td></tr>
+  <tr><td>avatar</td><td>VARCHAR(500)</td><td>头像 URL</td></tr>
+  <tr><td>dept_id</td><td>BIGINT (FK)</td><td>所属部门 ID</td></tr>
+  <tr><td>status</td><td>INT</td><td>状态 (1=启用, 0=禁用)</td></tr>
+  <tr><td>deleted</td><td>INT</td><td>逻辑删除 (0=正常, 1=删除)</td></tr>
+  <tr><td>create_time</td><td>TIMESTAMP</td><td>创建时间</td></tr>
+  <tr><td>update_time</td><td>TIMESTAMP</td><td>更新时间</td></tr>
+</table>
+
+<h4>sys_role (角色表)</h4>
+<table>
+  <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+  <tr><td>id</td><td>BIGINT (PK)</td><td>主键，自增</td></tr>
+  <tr><td>name</td><td>VARCHAR(50)</td><td>角色名称</td></tr>
+  <tr><td>code</td><td>VARCHAR(50)</td><td>角色编码，唯一</td></tr>
+  <tr><td>description</td><td>VARCHAR(200)</td><td>描述</td></tr>
+  <tr><td>sort</td><td>INT</td><td>排序</td></tr>
+  <tr><td>data_scope</td><td>VARCHAR(20)</td><td>数据权限范围</td></tr>
+  <tr><td>status</td><td>INT</td><td>状态 (1=启用, 0=禁用)</td></tr>
+  <tr><td>deleted</td><td>INT</td><td>逻辑删除</td></tr>
+  <tr><td>create_time</td><td>TIMESTAMP</td><td>创建时间</td></tr>
+  <tr><td>update_time</td><td>TIMESTAMP</td><td>更新时间</td></tr>
+</table>
+
+<h4>sys_permission (权限表)</h4>
+<table>
+  <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+  <tr><td>id</td><td>BIGINT (PK)</td><td>主键，自增</td></tr>
+  <tr><td>name</td><td>VARCHAR(50)</td><td>权限名称</td></tr>
+  <tr><td>type</td><td>VARCHAR(20)</td><td>类型 (menu/button/api)</td></tr>
+  <tr><td>code</td><td>VARCHAR(100)</td><td>权限编码</td></tr>
+  <tr><td>path</td><td>VARCHAR(200)</td><td>路由路径</td></tr>
+  <tr><td>icon</td><td>VARCHAR(50)</td><td>图标</td></tr>
+  <tr><td>parent_id</td><td>BIGINT</td><td>父权限 ID (0=顶级)</td></tr>
+  <tr><td>sort</td><td>INT</td><td>排序</td></tr>
+  <tr><td>status</td><td>INT</td><td>状态</td></tr>
+  <tr><td>create_time</td><td>TIMESTAMP</td><td>创建时间</td></tr>
+  <tr><td>update_time</td><td>TIMESTAMP</td><td>更新时间</td></tr>
+</table>
+
+<h4>sys_dept (部门表)</h4>
+<table>
+  <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+  <tr><td>id</td><td>BIGINT (PK)</td><td>主键，自增</td></tr>
+  <tr><td>name</td><td>VARCHAR(100)</td><td>部门名称</td></tr>
+  <tr><td>parent_id</td><td>BIGINT</td><td>父部门 ID (0=顶级)</td></tr>
+  <tr><td>leader</td><td>VARCHAR(50)</td><td>负责人</td></tr>
+  <tr><td>sort</td><td>INT</td><td>排序</td></tr>
+  <tr><td>status</td><td>INT</td><td>状态</td></tr>
+  <tr><td>create_time</td><td>TIMESTAMP</td><td>创建时间</td></tr>
+</table>
+
+<h4>sys_user_role / sys_role_permission (关联表)</h4>
+<table>
+  <tr><th>字段</th><th>类型</th><th>说明</th></tr>
+  <tr><td>id</td><td>BIGINT (PK)</td><td>主键</td></tr>
+  <tr><td>user_id / role_id</td><td>BIGINT</td><td>用户 ID / 角色 ID</td></tr>
+  <tr><td>role_id / permission_id</td><td>BIGINT</td><td>角色 ID / 权限 ID</td></tr>
+</table>
+
+<h3 id="s4-3">4.3 业务模块表</h3>
+<table>
+  <tr><th>表名</th><th>用途</th><th>主要字段</th></tr>
+  <tr><td>portal_todo</td><td>待办任务</td><td>title, source, applicant, deadline, priority, status</td></tr>
+  <tr><td>portal_notice</td><td>新闻通知</td><td>title, content, type, is_top, read_count</td></tr>
+  <tr><td>portal_app</td><td>应用广场</td><td>name, icon, url, description, category</td></tr>
+</table>
+
+<!-- ==================== 5. 后端接口设计 ==================== -->
+<h2 id="s5">5. 后端接口设计</h2>
+
+<h3 id="s5-1">5.1 统一响应格式</h3>
+<pre><code>public class Result&lt;T&gt; {
+    private int code;    // 业务状态码 (200=成功, 400=参数错误, 401=未认证, 403=无权限)
+    private String msg;  // 提示信息
+    private T data;     // 响应数据
+}</code></pre>
+
+<h3 id="s5-2">5.2 认证接口</h3>
+<table>
+  <tr><th>方法</th><th>路径</th><th>说明</th><th>参数</th></tr>
+  <tr><td>GET</td><td>/api/auth/captcha</td><td>获取算术验证码</td><td>无</td></tr>
+  <tr><td>POST</td><td>/api/auth/login</td><td>登录</td><td>username, password, captchaKey, captchaAnswer</td></tr>
+  <tr><td>POST</td><td>/api/auth/register</td><td>注册（预留）</td><td>username, password, name</td></tr>
+  <tr><td>GET</td><td>/api/user/current</td><td>当前用户信息</td><td>Header: Authorization</td></tr>
+  <tr><td>GET</td><td>/api/user/menus</td><td>用户菜单权限</td><td>Header: Authorization</td></tr>
+</table>
+
+<h4>登录接口请求/响应示例</h4>
+<div class="config-block">
+  <strong>请求：</strong>
+  <pre><code>POST /api/auth/login
+{
+  "username": "admin",
+  "password": "admin123",
+  "captchaKey": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "captchaAnswer": "22"
+}</code></pre>
+  <strong>响应：</strong>
+  <pre><code>{
+  "code": 200,
+  "msg": "ok",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiJ9...",
+    "userId": 1,
+    "name": "管理员"
+  }
+}</code></pre>
+</div>
+
+<h3 id="s5-3">5.3 系统管理接口</h3>
+
+<h4>用户管理 (/api/system/user)</h4>
+<table>
+  <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  <tr><td>GET</td><td>/api/system/user/page</td><td>分页查询 (page, size, keyword)</td><td>system:user:list</td></tr>
+  <tr><td>GET</td><td>/api/system/user/{id}</td><td>用户详情</td><td>system:user:list</td></tr>
+  <tr><td>POST</td><td>/api/system/user</td><td>新增用户</td><td>system:user:add</td></tr>
+  <tr><td>PUT</td><td>/api/system/user/{id}</td><td>修改用户</td><td>system:user:edit</td></tr>
+  <tr><td>PUT</td><td>/api/system/user/{id}/status</td><td>修改状态</td><td>system:user:edit</td></tr>
+  <tr><td>POST</td><td>/api/system/user/{id}/reset-password</td><td>重置密码</td><td>system:user:reset_pwd</td></tr>
+  <tr><td>DELETE</td><td>/api/system/user/{id}</td><td>删除用户</td><td>system:user:delete</td></tr>
+</table>
+
+<h4>角色管理 (/api/system/role)</h4>
+<table>
+  <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  <tr><td>GET</td><td>/api/system/role/page</td><td>分页查询</td><td>system:role:list</td></tr>
+  <tr><td>GET</td><td>/api/system/role/list</td><td>全部角色</td><td>需登录</td></tr>
+  <tr><td>POST</td><td>/api/system/role</td><td>新增角色</td><td>system:role:add</td></tr>
+  <tr><td>PUT</td><td>/api/system/role/{id}</td><td>修改角色</td><td>system:role:edit</td></tr>
+  <tr><td>DELETE</td><td>/api/system/role/{id}</td><td>删除角色</td><td>system:role:delete</td></tr>
+</table>
+
+<h4>权限管理 (/api/system/permission)</h4>
+<table>
+  <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  <tr><td>GET</td><td>/api/system/permission/tree</td><td>权限树</td><td>system:permission:list</td></tr>
+  <tr><td>POST</td><td>/api/system/permission</td><td>新增权限</td><td>system:permission:add</td></tr>
+  <tr><td>PUT</td><td>/api/system/permission</td><td>修改权限</td><td>system:permission:edit</td></tr>
+  <tr><td>DELETE</td><td>/api/system/permission/{id}</td><td>删除权限</td><td>system:permission:delete</td></tr>
+</table>
+
+<h4>组织架构 (/api/system/dept)</h4>
+<table>
+  <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  <tr><td>GET</td><td>/api/system/dept/tree</td><td>部门树</td><td>system:org:list</td></tr>
+  <tr><td>POST</td><td>/api/system/dept</td><td>新增部门</td><td>system:org:add</td></tr>
+  <tr><td>PUT</td><td>/api/system/dept</td><td>修改部门</td><td>system:org:edit</td></tr>
+  <tr><td>DELETE</td><td>/api/system/dept/{id}</td><td>删除部门</td><td>system:org:delete</td></tr>
+</table>
+
+<h3 id="s5-4">5.4 业务接口</h3>
+<table>
+  <tr><th>模块</th><th>路径</th><th>主要接口</th></tr>
+  <tr><td>待办任务</td><td>/api/todo</td><td>list, handle, statistics</td></tr>
+  <tr><td>新闻通知</td><td>/api/notice, /api/news</td><td>list, detail, read, statistics</td></tr>
+  <tr><td>应用广场</td><td>/api/apps</td><td>list, categories</td></tr>
+  <tr><td>工作台</td><td>/api/dashboard</td><td>聚合数据</td></tr>
+</table>
+
+<!-- ==================== 6. 前端架构设计 ==================== -->
+<h2 id="s6">6. 前端架构设计</h2>
+
+<h3 id="s6-1">6.1 项目结构</h3>
+<pre><code>portal-frontend/src/
+├── api/               # API 接口定义
+│   ├── user.js       # 认证与用户 API（含 getCaptcha）
+│   └── system.js     # 系统管理 API（部门/用户/角色/权限）
+├── layout/            # 布局组件
+│   └── index.vue     # 主布局（侧边栏 + 顶栏 + 内容区）
+├── router/            # 路由配置
+│   └── index.js      # 路由定义与导航守卫
+├── stores/            # Pinia 状态管理
+│   └── user.js       # 用户状态（Token、用户信息、权限）
+├── utils/             # 工具函数
+│   ├── request.js    # Axios 实例与拦截器
+│   └── auth.js       # Token 存取工具
+├── views/             # 页面组件
+│   ├── login/        # 登录页（含算术验证码）
+│   ├── dashboard/    # 工作台
+│   ├── todo/         # 待办任务
+│   ├── notice/       # 新闻通知
+│   ├── apps/         # 应用广场
+│   ├── profile/      # 个人中心
+│   └── system/       # 系统管理
+│       ├── org.vue           # 组织架构
+│       ├── user.vue          # 用户管理
+│       ├── role.vue          # 角色管理
+│       └── permission.vue    # 权限管理
+├── App.vue
+└── main.js</code></pre>
+
+<h3 id="s6-2">6.2 路由与菜单</h3>
+<p>前端路由使用 Vue Router，支持嵌套路由结构。系统管理采用子菜单（el-sub-menu）嵌套：</p>
+<pre><code>/login           → 登录页（无布局）
+/                 → Layout
+  /dashboard      → 工作台
+  /todo           → 待办任务
+  /notice         → 新闻通知
+  /apps           → 应用广场
+  /profile        → 个人中心
+  /system         → 系统管理（父菜单）
+    /system/user      → 用户管理
+    /system/role      → 角色管理
+    /system/permission → 权限管理
+    /system/org       → 组织架构</code></pre>
+
+<h3 id="s6-3">6.3 状态管理</h3>
+<p>使用 Pinia 管理用户状态：</p>
+<pre><code>stores/user.js
+  state: {
+    token,          // JWT Token
+    userInfo,       // 用户基本信息
+    permissions,    // 权限 code 列表
+    menus           // 菜单树
+  }
+  actions: {
+    login(),        // 登录（含验证码参数）
+    logout(),       // 退出
+    getUserInfo(),  // 获取用户信息
+    getMenus(),     // 获取菜单权限
+    hasPermission() // 权限判断
+  }</code></pre>
+
+<h3 id="s6-4">6.4 请求拦截器</h3>
+<p>Axios 请求拦截器自动附加 Token，响应拦截器统一处理 401/403：</p>
+<pre><code>request.interceptors.request.use(config => {
+  const token = localStorage.getItem('token')
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+
+request.interceptors.response.use(response => {
+  if (response.data.code === 401) {
+    // Token 过期，跳转登录页
+    router.push('/login')
+  }
+  return response.data
+})</code></pre>
+
+<!-- ==================== 7. 数据初始化设计 ==================== -->
+<h2 id="s7">7. 数据初始化设计</h2>
+
+<h3 id="s7-1">7.1 DataInitializer 机制</h3>
+<p>系统使用 <code>DataInitializer</code>（实现 <code>ApplicationRunner</code> 接口）在启动时自动初始化数据：</p>
+<ul>
+  <li>通过 <code>userMapper.selectCount()</code> 检查数据库是否已有用户数据</li>
+  <li>若无数据 → 执行全量初始化（部门、角色、用户、权限、演示数据）</li>
+  <li>若有数据 → 跳过全量初始化，执行增量检查</li>
+</ul>
+
+<h3 id="s7-2">7.2 增量初始化</h3>
+<p>通过 <code>ensureSystemPermissions()</code> 方法实现：</p>
+<ol>
+  <li>检查数据库中是否存在 <code>system:user:list</code> 等权限 code</li>
+  <li>若不存在 → 自动创建系统管理的子菜单权限节点</li>
+  <li>将新权限关联到 admin 角色</li>
+  <li>支持跨版本升级，无需手动修改数据库</li>
+</ol>
+
+<div class="note">
+  <strong>开发提示：</strong>H2 数据库文件在 <code>portal-backend/data/</code> 目录。如需重置数据，删除该目录后重启即可。
+</div>
+
+<br>
+<div class="note" style="text-align:center;color:#909399;">
+  <strong>企业内部门户系统 - 详细设计文档 V1.1</strong><br>
+  如有任何疑问，请联系开发团队。
+</div>
+
+</body>
+</html>

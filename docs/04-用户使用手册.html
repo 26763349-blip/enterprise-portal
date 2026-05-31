@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>企业门户系统 - 用户使用手册</title>
+<style>
+  @page { size: A4; margin: 20mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.8; color: #333; max-width: 210mm; margin: 0 auto; padding: 20mm 15mm; }
+  h1 { text-align: center; font-size: 26px; color: #1a1a1a; margin-bottom: 8px; border-bottom: 3px solid #409eff; padding-bottom: 12px; }
+  h2 { font-size: 20px; color: #303133; border-left: 4px solid #409eff; padding-left: 12px; margin-top: 36px; page-break-after: avoid; }
+  h3 { font-size: 16px; color: #606266; margin-top: 24px; page-break-after: avoid; }
+  h4 { font-size: 14px; color: #909399; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #dcdfe6; padding: 8px 10px; text-align: left; }
+  th { background: #f0f5ff; color: #303133; font-weight: 600; }
+  tr:nth-child(even) { background: #fafafa; }
+  .info-table th { width: 160px; background: #f5f7fa; }
+  .cover-info { margin: 40px 0; }
+  .cover-info p { margin: 6px 0; }
+  .cover-info span.label { display: inline-block; width: 140px; color: #909399; }
+  .cover-info span.value { color: #303133; font-weight: 500; }
+  .toc { background: #f9fafb; border: 1px solid #ebeef5; border-radius: 6px; padding: 20px 28px; margin: 20px 0; }
+  .toc ul { list-style: none; padding: 0; }
+  .toc li { margin: 4px 0; }
+  .toc li a { color: #409eff; text-decoration: none; }
+  .toc li.level2 { padding-left: 20px; }
+  .toc li.level3 { padding-left: 40px; }
+  code { background: #f5f7fa; padding: 2px 6px; border-radius: 3px; font-size: 13px; color: #c7254e; }
+  .note { background: #ecf5ff; border-left: 4px solid #409eff; padding: 12px 16px; margin: 16px 0; font-size: 13px; color: #606266; }
+  .note.warn { background: #fdf6ec; border-color: #e6a23c; }
+  .note.success { background: #f0f9eb; border-color: #67c23a; }
+  .step { background: #f9fafb; border: 1px solid #ebeef5; border-radius: 6px; padding: 12px 16px; margin: 8px 0; }
+  .step-title { font-weight: 600; color: #409eff; }
+  .tip { background: #f0f9eb; border: 1px solid #e1f3d8; border-radius: 6px; padding: 12px 16px; margin: 16px 0; font-size: 13px; }
+  .tip::before { content: "💡 提示："; font-weight: 600; color: #67c23a; }
+  .faq { margin: 12px 0; }
+  .faq-q { font-weight: 600; color: #303133; margin-bottom: 4px; }
+  .faq-a { color: #606266; padding-left: 16px; border-left: 3px solid #e4e7ed; margin-bottom: 12px; }
+  .ui-desc { background: #fff; border: 1px solid #ebeef5; border-radius: 6px; padding: 16px; margin: 12px 0; }
+  .ui-desc .label { font-weight: 600; color: #409eff; margin-right: 8px; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  @media print {
+    body { padding: 0; max-width: none; }
+    h2 { page-break-before: auto; }
+    table { page-break-inside: avoid; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="text-align:center;margin-bottom:20px;">
+  <button onclick="window.print()" style="padding:10px 30px;font-size:16px;background:#409eff;color:#fff;border:none;border-radius:6px;cursor:pointer;">打印 / 导出为 PDF</button>
+</div>
+
+<h1>企业门户系统<br>用户使用手册</h1>
+
+<div class="cover-info">
+  <p><span class="label">文档版本：</span><span class="value">V1.1 (含算术验证码)</span></p>
+  <p><span class="label">编制日期：</span><span class="value">2026年5月31日</span></p>
+  <p><span class="label">适用对象：</span><span class="value">系统终端用户</span></p>
+  <p><span class="label">项目名称：</span><span class="value">企业内部门户系统 (Enterprise Portal)</span></p>
+</div>
+
+<div class="toc">
+  <h3 style="margin-top:0;">目录</h3>
+  <ul>
+    <li><a href="#s1">1. 系统简介</a></li>
+    <li class="level2"><a href="#s1-1">1.1 什么是企业门户</a></li>
+    <li class="level2"><a href="#s1-2">1.2 主要功能</a></li>
+    <li class="level2"><a href="#s1-3">1.3 浏览器要求</a></li>
+    <li><a href="#s2">2. 登录与退出</a></li>
+    <li class="level2"><a href="#s2-1">2.1 账号密码登录</a></li>
+    <li class="level2"><a href="#s2-2">2.2 SSO 单点登录</a></li>
+    <li class="level2"><a href="#s2-3">2.3 退出登录</a></li>
+    <li class="level2"><a href="#s2-4">2.4 修改密码</a></li>
+    <li><a href="#s3">3. 工作台</a></li>
+    <li class="level2"><a href="#s3-1">3.1 工作台概览</a></li>
+    <li class="level2"><a href="#s3-2">3.2 快捷入口</a></li>
+    <li class="level2"><a href="#s3-3">3.3 待办与通知摘要</a></li>
+    <li><a href="#s4">4. 待办任务</a></li>
+    <li class="level2"><a href="#s4-1">4.1 查看待办列表</a></li>
+    <li class="level2"><a href="#s4-2">4.2 处理待办</a></li>
+    <li class="level2"><a href="#s4-3">4.3 待办筛选</a></li>
+    <li><a href="#s5">5. 新闻通知</a></li>
+    <li class="level2"><a href="#s5-1">5.1 查看通知列表</a></li>
+    <li class="level2"><a href="#s5-2">5.2 阅读通知详情</a></li>
+    <li class="level2"><a href="#s5-3">5.3 查看新闻公告</a></li>
+    <li class="level2"><a href="#s5-4">5.4 通知消息角标</a></li>
+    <li><a href="#s6">6. 应用广场</a></li>
+    <li class="level2"><a href="#s6-1">6.1 浏览应用</a></li>
+    <li class="level2"><a href="#s6-2">6.2 分类筛选</a></li>
+    <li class="level2"><a href="#s6-3">6.3 使用应用</a></li>
+    <li><a href="#s7">7. 个人中心</a></li>
+    <li class="level2"><a href="#s7-1">7.1 查看个人信息</a></li>
+    <li class="level2"><a href="#s7-2">7.2 修改个人信息</a></li>
+    <li><a href="#s8">8. 常见问题 (FAQ)</a></li>
+  </ul>
+</div>
+
+<!-- ==================== 1. 系统简介 ==================== -->
+<h2 id="s1">1. 系统简介</h2>
+
+<h3 id="s1-1">1.1 什么是企业门户</h3>
+<p>企业内部门户系统是公司统一的信息入口和办公平台。通过该系统，您可以集中处理待办事项、查看公司新闻公告、快速访问内部应用，无需在多个系统之间频繁切换。</p>
+<p>门户系统的核心理念是<strong>一站式办公</strong>：登录一次，即可使用所有已授权的功能。</p>
+
+<h3 id="s1-2">1.2 主要功能</h3>
+<table>
+  <tr><th>功能</th><th>说明</th><th>谁可以使用</th></tr>
+  <tr><td>工作台</td><td>登录后的首页，汇总待办、通知、快捷入口</td><td>所有用户</td></tr>
+  <tr><td>待办任务</td><td>来自 OA、ERP、项目管理等系统的待办聚合</td><td>所有用户</td></tr>
+  <tr><td>新闻通知</td><td>公司公告、新闻资讯、系统通知</td><td>所有用户</td></tr>
+  <tr><td>应用广场</td><td>内部应用集中展示，一键跳转</td><td>所有用户</td></tr>
+  <tr><td>个人中心</td><td>查看和修改个人信息</td><td>所有用户</td></tr>
+  <tr><td>用户管理</td><td>管理用户账号（新增、编辑、禁用）</td><td>系统管理员</td></tr>
+  <tr><td>角色管理</td><td>配置角色和权限分配</td><td>系统管理员</td></tr>
+  <tr><td>权限管理</td><td>管理菜单和按钮权限</td><td>系统管理员</td></tr>
+  <tr><td>组织架构</td><td>管理部门和组织层级</td><td>系统管理员</td></tr>
+</table>
+
+<h3 id="s1-3">1.3 浏览器要求</h3>
+<table>
+  <tr><th>浏览器</th><th>推荐版本</th></tr>
+  <tr><td>Google Chrome</td><td>80 及以上（推荐）</td></tr>
+  <tr><td>Microsoft Edge</td><td>80 及以上</td></tr>
+  <tr><td>Firefox</td><td>75 及以上</td></tr>
+  <tr><td>Safari</td><td>14 及以上</td></tr>
+</table>
+<div class="note">
+  <strong>提示：</strong>建议使用 Chrome 浏览器以获得最佳体验。请勿使用 IE 浏览器，系统不支持 IE。
+</div>
+
+<!-- ==================== 2. 登录与退出 ==================== -->
+<h2 id="s2">2. 登录与退出</h2>
+
+<h3 id="s2-1">2.1 账号密码登录</h3>
+<div class="step">
+  <div class="step-title">步骤 1：打开系统</div>
+  <p>在浏览器地址栏输入系统地址，例如：<code>http://portal.company.com</code></p>
+</div>
+<div class="step">
+  <div class="step-title">步骤 2：查看算术验证码</div>
+  <p>登录页面打开后会自动显示一道<strong>算术题</strong>（例如"15 + 7 = ?"）。您需要计算出正确答案。</p>
+  <table>
+    <tr><th>项目</th><th>说明</th></tr>
+    <tr><td>算术题类型</td><td>加法或减法，数字范围为 1-20</td></tr>
+    <tr><td>有效时间</td><td>5 分钟内需完成计算并提交</td></tr>
+    <tr><td>如何刷新</td><td>点击算术题区域或右侧刷新按钮可获取新的算术题</td></tr>
+  </table>
+</div>
+<div class="step">
+  <div class="step-title">步骤 3：输入账号信息</div>
+  <p>在登录页面输入以下信息：</p>
+  <table>
+    <tr><th>字段</th><th>说明</th></tr>
+    <tr><td>用户名</td><td>您的系统账号（通常是工号或姓名拼音）</td></tr>
+    <tr><td>密码</td><td>您设置的登录密码</td></tr>
+    <tr><td>验证码答案</td><td>算术题的计算结果（填写数字即可）</td></tr>
+  </table>
+</div>
+<div class="step">
+  <div class="step-title">步骤 4：点击"登录"</div>
+  <p>点击登录按钮，系统会先校验验证码答案是否正确，再验证用户名和密码。全部通过后自动跳转到工作台页面。</p>
+</div>
+
+<div class="note success">
+  首次登录的默认密码由系统管理员提供，建议首次登录后尽快修改密码。
+</div>
+
+<div class="note warn">
+  如果验证码过期（超过 5 分钟），系统会提示"验证码错误或已过期"，请点击算术题区域刷新后重新计算。登录失败后验证码也会自动刷新为新的算术题。
+</div>
+
+<h3 id="s2-2">2.2 SSO 单点登录</h3>
+<p>如果公司已启用 SSO 单点登录，您只需登录公司统一认证系统（如 LDAP/AD），即可自动登录门户系统，无需重复输入用户名密码。</p>
+
+<h3 id="s2-3">2.3 退出登录</h3>
+<div class="step">
+  <div class="step-title">退出步骤</div>
+  <ol>
+    <li>点击页面右上角的用户头像</li>
+    <li>在下拉菜单中点击"退出登录"</li>
+    <li>系统清除登录状态，跳转回登录页面</li>
+  </ol>
+</div>
+
+<h3 id="s2-4">2.4 修改密码</h3>
+<ol>
+  <li>进入「个人中心」页面</li>
+  <li>点击"修改密码"区域</li>
+  <li>输入当前密码和新密码</li>
+  <li>确认新密码后提交</li>
+</ol>
+
+<div class="tip">密码修改成功后，需要使用新密码重新登录系统。</div>
+
+<!-- ==================== 3. 工作台 ==================== -->
+<h2 id="s3">3. 工作台</h2>
+
+<h3 id="s3-1">3.1 工作台概览</h3>
+<p>登录成功后，系统默认进入工作台页面。工作台是您的个人办公首页，集中展示以下信息：</p>
+<ul>
+  <li><strong>欢迎信息</strong>：显示当前登录用户的姓名和欢迎语</li>
+  <li><strong>待办摘要</strong>：显示待处理的待办数量和紧急待办</li>
+  <li><strong>通知摘要</strong>：显示未读通知数量</li>
+  <li><strong>快捷入口</strong>：常用功能的快速跳转链接</li>
+</ul>
+
+<h3 id="s3-2">3.2 快捷入口</h3>
+<p>工作台提供常用功能的快捷入口卡片，点击即可快速跳转到对应功能页面：</p>
+<table>
+  <tr><th>快捷入口</th><th>跳转目标</th></tr>
+  <tr><td>待办任务</td><td>待办任务列表页面</td></tr>
+  <tr><td>新闻通知</td><td>新闻通知列表页面</td></tr>
+  <tr><td>应用广场</td><td>应用广场页面</td></tr>
+  <tr><td>个人中心</td><td>个人信息页面</td></tr>
+</table>
+
+<h3 id="s3-3">3.3 待办与通知摘要</h3>
+<p>工作台以卡片形式展示待办和通知的概要信息，包括：</p>
+<ul>
+  <li>待办总数和各状态数量（待处理/已处理/已取消）</li>
+  <li>未读通知数量</li>
+  <li>最新待办和通知的简要信息</li>
+</ul>
+<div class="tip">点击摘要卡片可直接跳转到待办任务或新闻通知页面查看详情。</div>
+
+<!-- ==================== 4. 待办任务 ==================== -->
+<h2 id="s4">4. 待办任务</h2>
+
+<h3 id="s4-1">4.1 查看待办列表</h3>
+<div class="step">
+  <div class="step-title">查看步骤</div>
+  <ol>
+    <li>点击左侧导航栏的「待办任务」菜单</li>
+    <li>系统展示您的待办任务列表</li>
+    <li>列表中每条待办显示：标题、来源系统、申请人、截止日期、优先级、状态</li>
+  </ol>
+</div>
+
+<div class="ui-desc">
+  <p><span class="label">优先级说明：</span></p>
+  <table>
+    <tr><th>优先级</th><th>含义</th><th>显示</th></tr>
+    <tr><td>1 - 普通</td><td>一般优先级待办</td><td>默认样式</td></tr>
+    <tr><td>2 - 紧急</td><td>需要尽快处理</td><td>橙色标记</td></tr>
+    <tr><td>3 - 特急</td><td>需要立即处理</td><td>红色标记</td></tr>
+  </table>
+</div>
+
+<h3 id="s4-2">4.2 处理待办</h3>
+<div class="step">
+  <div class="step-title">处理步骤</div>
+  <ol>
+    <li>在待办列表中找到需要处理的任务</li>
+    <li>点击"完成"按钮将待办标记为已处理</li>
+    <li>或点击"取消"按钮将待办标记为已取消</li>
+    <li>处理完成后，待办状态更新，待处理数量减少</li>
+  </ol>
+</div>
+
+<h3 id="s4-3">4.3 待办筛选</h3>
+<p>您可以通过以下方式筛选待办：</p>
+<table>
+  <tr><th>筛选条件</th><th>说明</th></tr>
+  <tr><td>状态 Tab</td><td>切换"全部/待处理/已处理/已取消"Tab</td></tr>
+  <tr><td>来源 Tab</td><td>按来源系统筛选 (OA/ERP/PM 等)</td></tr>
+  <tr><td>分页</td><td>翻页查看更多待办记录</td></tr>
+</table>
+
+<div class="tip">侧边栏「待办任务」菜单旁边的数字角标显示您的待处理待办数量，便于快速关注。</div>
+
+<!-- ==================== 5. 新闻通知 ==================== -->
+<h2 id="s5">5. 新闻通知</h2>
+
+<h3 id="s5-1">5.1 查看通知列表</h3>
+<div class="step">
+  <div class="step-title">查看步骤</div>
+  <ol>
+    <li>点击左侧导航栏的「新闻通知」菜单</li>
+    <li>系统默认展示"通知"分类的列表</li>
+    <li>可切换到"新闻"分类查看新闻公告</li>
+    <li>列表中每条记录显示：标题、发布人、发布时间、置顶标记、已读/未读状态</li>
+  </ol>
+</div>
+
+<h3 id="s5-2">5.2 阅读通知详情</h3>
+<div class="step">
+  <div class="step-title">阅读步骤</div>
+  <ol>
+    <li>点击通知标题进入详情页</li>
+    <li>系统自动将该通知标记为"已读"</li>
+    <li>在详情页查看通知的完整内容</li>
+    <li>阅读完成后返回列表</li>
+  </ol>
+</div>
+
+<h3 id="s5-3">5.3 查看新闻公告</h3>
+<div class="step">
+  <div class="step-title">查看步骤</div>
+  <ol>
+    <li>在新闻通知页面，切换到"新闻" Tab</li>
+    <li>浏览公司新闻和公告列表</li>
+    <li>点击标题查看新闻详情</li>
+  </ol>
+</div>
+
+<h3 id="s5-4">5.4 通知消息角标</h3>
+<p>侧边栏「新闻通知」菜单旁边的数字角标显示您的<strong>未读通知数量</strong>。当有新通知发布时，角标数字会自动更新。</p>
+
+<div class="note">
+  置顶通知（公司重要公告）会显示在通知列表顶部，带特殊标记，请优先阅读。
+</div>
+
+<!-- ==================== 6. 应用广场 ==================== -->
+<h2 id="s6">6. 应用广场</h2>
+
+<h3 id="s6-1">6.1 浏览应用</h3>
+<div class="step">
+  <div class="step-title">浏览步骤</div>
+  <ol>
+    <li>点击左侧导航栏的「应用广场」菜单</li>
+    <li>系统以卡片形式展示所有已注册的内部应用</li>
+    <li>每个应用卡片显示：应用名称、图标、简介</li>
+  </ol>
+</div>
+
+<h3 id="s6-2">6.2 分类筛选</h3>
+<p>应用广场支持按分类筛选：</p>
+<ul>
+  <li>点击顶部分类标签切换显示不同类别的应用</li>
+  <li>常见分类：办公协同、业务管理、开发工具等</li>
+</ul>
+
+<h3 id="s6-3">6.3 使用应用</h3>
+<div class="step">
+  <div class="step-title">使用步骤</div>
+  <ol>
+    <li>在应用广场找到目标应用</li>
+    <li>点击应用卡片</li>
+    <li>系统在新窗口/Tab 中打开对应应用</li>
+  </ol>
+</div>
+
+<div class="tip">应用广场相当于公司内部应用的"导航站"，通过这里可以快速找到和打开公司各种内部系统。</div>
+
+<!-- ==================== 7. 个人中心 ==================== -->
+<h2 id="s7">7. 个人中心</h2>
+
+<h3 id="s7-1">7.1 查看个人信息</h3>
+<div class="step">
+  <div class="step-title">查看步骤</div>
+  <ol>
+    <li>点击左侧导航栏的「个人中心」菜单</li>
+    <li>查看您的个人信息：姓名、用户名、邮箱、手机、所属部门、头像等</li>
+  </ol>
+</div>
+
+<h3 id="s7-2">7.2 修改个人信息</h3>
+<div class="step">
+  <div class="step-title">修改步骤</div>
+  <ol>
+    <li>在个人中心页面点击"编辑"按钮</li>
+    <li>修改可编辑的字段（邮箱、手机等）</li>
+    <li>点击"保存"提交修改</li>
+  </ol>
+</div>
+
+<div class="note">
+  部分信息（如用户名、所属部门）由系统管理员维护，个人无法修改。如需变更，请联系管理员。
+</div>
+
+<!-- ==================== 8. 常见问题 ==================== -->
+<h2 id="s8">8. 常见问题 (FAQ)</h2>
+
+<div class="faq">
+  <div class="faq-q">Q1: 忘记密码怎么办？</div>
+  <div class="faq-a">请联系系统管理员重置您的密码。管理员在「系统管理 → 用户管理」中找到您的账号，点击"重置密码"即可。重置后请尽快修改为个人密码。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q2: 登录后看不到某些菜单怎么办？</div>
+  <div class="faq-a">菜单根据您的角色权限动态显示。如果缺少需要的菜单权限，请联系系统管理员，由管理员在「角色管理」中为您的角色添加对应权限。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q3: 待办任务一直不减少怎么办？</div>
+  <div class="faq-a">门户系统的待办来自不同的业务系统（OA、ERP、项目管理等）。如果您在门户中完成了待办但原系统状态未更新，请联系对应业务系统的负责人确认。门户系统仅做展示和状态同步。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q4: 页面显示异常或加载缓慢怎么办？</div>
+  <div class="faq-a">建议尝试以下步骤：1) 清除浏览器缓存和 Cookie；2) 使用 Chrome 浏览器并升级到最新版；3) 检查网络连接；4) 如果问题持续，请联系 IT 支持。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q5: 如何反馈问题或建议？</div>
+  <div class="faq-a">您可以通过以下方式反馈：1) 联系系统管理员；2) 通过公司内部工单系统提交 IT 支持请求；3) 发送邮件到 IT 支持邮箱。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q6: 同时在多个设备登录有问题吗？</div>
+  <div class="faq-a">系统使用 JWT Token 认证，允许在多个设备同时登录。但建议不要在公共设备上保持登录状态，退出时请点击"退出登录"清除登录凭证。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q7: 应用广场中找不到某个应用怎么办？</div>
+  <div class="faq-a">应用广场中的应用需要管理员注册后才会显示。如果缺少某个应用，请联系系统管理员在应用管理中添加。有些应用可能需要额外的权限才能访问。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q8: Token 过期后会发生什么？</div>
+  <div class="faq-a">Token 默认有效期为 8 小时。过期后，系统会自动跳转到登录页面，您需要重新登录。建议在连续操作时不要长时间闲置页面。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q9: 登录时算术验证码一直提示错误怎么办？</div>
+  <div class="faq-a">请确认以下几点：1) 仔细计算算术题的结果，注意减法可能产生负数；2) 验证码有效期为 5 分钟，超时后请点击算术题区域刷新；3) 如果页面长时间未操作，请刷新整个页面重新获取验证码；4) 登录失败后验证码会自动刷新，请使用新的算术题重新计算。</div>
+</div>
+
+<div class="faq">
+  <div class="faq-q">Q10: 为什么登录需要输入验证码？</div>
+  <div class="faq-a">算术验证码用于防止自动化攻击和暴力破解密码，保护您的账号安全。每次只需简单计算一个加减法题目即可。</div>
+</div>
+
+<br>
+<div class="note" style="text-align:center;color:#909399;">
+  <strong>企业内部门户系统 - 用户使用手册 V1.1</strong><br>
+  如有任何问题，请联系系统管理员或 IT 支持团队。
+</div>
+
+</body>
+</html>
